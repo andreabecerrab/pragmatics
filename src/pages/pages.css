@@ -35,6 +35,7 @@ h2{
     flex-direction: row;
     flex-wrap: wrap;
     gap: 24px;
+    align-items: center;
 }
 
 .pages-cols{
@@ -80,13 +81,14 @@ h2{
 .session-question__heading {
     margin: 0;
     color: var(--text-h);
-    font-size: 24px;
+    font-size: 16px;
+    color: var(--subtitle);
 }
 
 .session-question__divider {
-    width: 100%;
+    width: 551px;
     height: 1px;
-    background: rgb(0 0 0 / 16%);
+    background: var(--divider);
 }
 
 .session-question__text {
@@ -119,13 +121,22 @@ h2{
 
     .session-actions {
         justify-content: stretch;
+        position: unset;
+        display: flex;
+        justify-content: end;
     }
-
     .session-start-button {
         max-width: none;
     }
+    .session-question__divider{
+        width: 60%;
+    }
     .option-card{
         width: 100% !important;
+    }
+    .session-page{
+        display: flex;
+        align-items: unset;
     }
     .skills-mascot{
         display: none;
@@ -183,7 +194,7 @@ h2{
 .activity-settings-divider {
     width: 100%;
     height: 1px;
-    background: rgb(0 0 0 / 12%);
+    background: var(--divider);
 }
 
 .activity-settings-field {
@@ -392,7 +403,7 @@ h2{
 
 .live-seesion-btns{
     display: flex;
-    width: 100%;
+    width: 90%;
     justify-content: center;
     gap: 0.5rem;
     position: absolute;

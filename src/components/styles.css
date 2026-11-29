@@ -321,6 +321,55 @@
   gap: 8px;
 }
 
+.text-input--no-actions {
+  min-height: 0;
+  padding-bottom: 16px;
+}
+
+.text-input-dialog-backdrop {
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(0 0 0 / 40%);
+}
+
+.text-input-dialog {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: min(100%, 480px);
+  padding: 28px;
+  border: 1px solid var(--light-gray);
+  border-radius: 20px;
+  background: var(--white);
+  color: var(--text-h);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 20%);
+}
+
+.text-input-dialog p {
+  margin: 0;
+}
+
+.text-input-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+@media (max-width: 560px) {
+  .text-input-dialog__actions {
+    flex-direction: column-reverse;
+  }
+
+  .text-input-dialog__actions .app-button {
+    width: 100%;
+  }
+}
+
 .text-input__icon-button {
   display: inline-flex;
   align-items: center;
@@ -359,6 +408,77 @@
 .text-input__icon-button:disabled {
   cursor: not-allowed;
   opacity: 0.5;
+}
+
+#text-input-dialog-message{
+  font-weight: bold;
+}
+
+/* SEARCH */
+.search-input {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: min(100%, 680px);
+  min-height: 34px;
+  padding: 8px 12px;
+  border: 2px solid var(--light-gray);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--dark-gray);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.search-input:focus-within {
+  border-color: var(--turquoise);
+  box-shadow: 0 0 0 3px var(--light-cyan);
+}
+
+.search-input__icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2.5;
+}
+
+.search-input__field {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-h);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.search-input__field::placeholder {
+  color: var(--dark-gray);
+  opacity: 0.9;
+}
+
+.search-input__field::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .search-input {
+    gap: 16px;
+    min-height: 64px;
+    padding: 0 18px;
+  }
+
+  .search-input__icon {
+    width: 28px;
+    height: 28px;
+  }
 }
 
 /* Option card: text/status on top, image and action button at the bottom */

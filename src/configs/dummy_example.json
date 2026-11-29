@@ -7,17 +7,17 @@
       {
         "title": "Flower with a bee",
         "status": "Literal distractor",
-        "imgUrl": "/images/flower-with-bee.png"
+        "imgUrl": "../assets/dummy/flowerBee.png"
       },
       {
         "title": "Flower with a long pistil",
         "status": "Correct answer",
-        "imgUrl": "/images/flower-with-long-pistil.png"
+        "imgUrl": "../assets/dummy/flowerLongPistil.png"
       },
       {
         "title": "Flower with a short pistil",
         "status": "Contrast",
-        "imgUrl": "/images/flower-with-short-pistil.png"
+        "imgUrl": "../assets/dummy/flowerPistil.png"
       }
     ]
   },
@@ -29,17 +29,17 @@
       {
         "title": "Flower with a bee",
         "status": "Literal distractor",
-        "imgUrl": "/images/flower-with-bee.png"
+        "imgUrl": "../assets/dummy/flowerBee.png"
       },
       {
         "title": "Flower with a long pistil",
         "status": "Correct answer",
-        "imgUrl": "/images/flower-with-long-pistil.png"
+        "imgUrl": "../assets/dummy/flowerLongPistil.png"
       },
       {
         "title": "Flower with a short pistil",
         "status": "Contrast",
-        "imgUrl": "/images/flower-with-short-pistil.png"
+        "imgUrl": "../assets/dummy/flowerPistil.png"
       }
     ]
   }

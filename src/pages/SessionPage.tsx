@@ -1,4 +1,5 @@
 import './pages.css';
+import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import examples from '../configs/dummy_example.json';
 // @ts-ignore - Button is implemented in JavaScript and has no declaration file
@@ -9,9 +10,18 @@ import TextInput from '../components/TextInput.jsx';
 import OptionCard from '../components/OptionCard.jsx';
 import raccoonHi from '../assets/img/raccoon_hi.png';
 
+const dummyImages = import.meta.glob<string>(
+  '../assets/dummy/*.{png,jpg,jpeg,webp,svg}',
+  { eager: true, import: 'default', query: '?url' },
+);
+
 export default function SessionPage() {
   const navigate = useNavigate();
   const location = useLocation();
+  const [questions, setQuestions] = useState(() => examples.map((example) => ({
+    ...example,
+    originalText: example.text,
+  })));
   const activitySettings = (location.state as Record<string, unknown> | null) ?? {};
   const personId = typeof activitySettings.personId === 'string'
     ? activitySettings.personId
@@ -24,7 +34,7 @@ export default function SessionPage() {
   const startActivity = () => {
     const activityPayload = {
       ...activitySettings,
-      questions: examples.map((example) => ({
+      questions: questions.map((example) => ({
         id: example.id,
         title: example.title,
         text: example.text,
@@ -56,28 +66,37 @@ export default function SessionPage() {
       <section className="session-questions" aria-label="Activity questions">
         <Button variant="terciary" onClick={goSkills}> Back </Button>
         <div className='skills-title'>
-        <h1 className='page-title'>Activity questions</h1>
-        <p>Review, discard and freely edit each question and answers of the activity.</p>
+          <h1 className='page-title'>Activity questions</h1>
+          <p>Review, discard and freely edit each question and answers of the activity.</p>
         </div>
-        {examples.map((example, index) => (
+        {questions.map((example, index) => (
           <article className="session-question" key={`${example.id}-${index}`}>
-            <div>
+            <div className="page-rows">
                 <h2 className="session-question__heading">Question {example.id}</h2>
-                {/* <div className="session-question__divider" /> */}
+                <div className="session-question__divider" />
             </div>
             <TextInput
               className="session-question__text"
-              defaultValue={`${example.text}`}
+              value={questions[index]?.text ?? ''}
+              onChange={(text: string) => setQuestions((current) => current.map((question, questionIndex) => (
+                questionIndex === index ? { ...question, text } : question
+              )))}
               rows={2}
+              showActions
+              questionNumber={example.id}
+              onFirstAction={() => setQuestions((current) => current.map((question, questionIndex) => (
+                questionIndex === index ? { ...question, text: question.originalText } : question
+              )))}
+              onSecondAction={() => setQuestions((current) => current.filter((_, questionIndex) => questionIndex !== index))}
               aria-label={`Question ${example.id} title and phrase`}
             />
             <div className="session-question__options">
-              {example.options.map((option, optionIndex) => (
+              {(questions[index]?.options ?? []).map((option, optionIndex) => (
                 <OptionCard
                   key={`${option.title}-${optionIndex}`}
                   title={option.title}
                   status={option.status}
-                  img={option.imgUrl}
+                  img={dummyImages[option.imgUrl]}
                 />
               ))}
             </div>

@@ -12,6 +12,8 @@ export default function TextInput({
   secondActionLabel = 'Send',
   onFirstAction,
   onSecondAction,
+  showActions = true,
+  questionNumber = 1,
   rows = 4,
   disabled = false,
   className = '',
@@ -20,8 +22,10 @@ export default function TextInput({
   ...props
 }) {
   const [internalValue, setInternalValue] = useState(defaultValue);
+  const [pendingAction, setPendingAction] = useState(null);
   const isControlled = value !== undefined;
   const inputValue = isControlled ? value : internalValue;
+  const inputReGenerateValue = '';
 
   const handleChange = (event) => {
     const nextValue = event.target.value;
@@ -29,14 +33,24 @@ export default function TextInput({
     onChange?.(nextValue);
   };
 
-  const onReGenerate = () => {
-    console.log('Reload');
+  const confirmAction = () => {
+    if (pendingAction === 'regenerate') onFirstAction?.();
+    if (pendingAction === 'delete') onSecondAction?.();
+    setPendingAction(null);
   };
 
+  const dialogTitle = pendingAction === 'delete'
+    ? 'Are you sure you wish to delete the question and options?'
+    : `Are you sure you want to generate Question ${questionNumber} again?`;
+
+  const dialogMessage = pendingAction === 'delete'
+    ? 'This action cannot be undone and will make the activity one question shorter.'
+    : `You can also just edit specific parts of the question or answers without generating a new one.`;
+
   return (
-    <div className={`text-input ${className}`.trim()}>
+    <div className={`text-input ${showActions ? '' : 'text-input--no-actions'} ${className}`.trim()}>
       <textarea
-        id={id}
+        id={name}
         name={name}
         className="text-input__field"
         value={inputValue}
@@ -47,18 +61,53 @@ export default function TextInput({
         {...props}
       />
 
-      <div className="text-input__actions">
-        <Button
-          variant="secondary"
-          icon="load"
-          onClick={onReGenerate}>
-        </Button>
-        <Button
-          variant="primary"
-          icon="trash"
-          onClick={onReGenerate}>
-        </Button>
-      </div>
+      {showActions && (
+        <div className="text-input__actions">
+          <Button
+            variant="secondary"
+            icon={firstIcon}
+            aria-label={firstActionLabel}
+            onClick={() => setPendingAction('regenerate')}
+          />
+          <Button
+            variant="primary"
+            icon={secondIcon}
+            aria-label={secondActionLabel}
+            onClick={() => setPendingAction('delete')}
+          />
+        </div>
+      )}
+
+      {pendingAction && (
+        <div className="text-input-dialog-backdrop">
+          <section
+            className="text-input-dialog"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="text-input-dialog-message"
+          >
+            <div>
+              <p id="text-input-dialog-message">{dialogTitle}</p>
+              <p>{dialogMessage} </p>
+              {/* <textarea
+                id="text-to-generate"
+                className="text-input__field"
+                value={inputReGenerateValue}
+                onChange={handleChange}
+                placeholder="Write what would you like to generate..."
+              /> */}
+            </div>
+            <div className="text-input-dialog__actions">
+              <Button variant="terciary" onClick={() => setPendingAction(null)}>
+                Cancel
+              </Button>
+              <Button variant="secondary" onClick={confirmAction}>
+                Confirm
+              </Button>
+            </div>
+          </section>
+        </div>
+      )}
     </div>
   );
 }
