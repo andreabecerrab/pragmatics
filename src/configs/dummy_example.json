@@ -28,17 +28,17 @@
   "options": [
       {
         "title": "The grassy road",
-        "status": "Literal distractor",
+        "status": "Correct answer",
         "imgUrl": "../assets/dummy/trees.png"
       },
       {
         "title": "The rocky road",
-        "status": "Correct answer",
+        "status": "Contrast",
         "imgUrl": "../assets/dummy/rocky.png"
       },
       {
         "title": "The road with bearded men",
-        "status": "Contrast",
+        "status": "Literal distractor",
         "imgUrl": "../assets/dummy/man.png"
       }
     ]
