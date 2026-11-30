@@ -24,22 +24,22 @@
   {
   "id": "02",
   "title": "flower-with-stinger",
-  "text": "Pass me the flower with the stinger.",
+  "text": "Can you show me the road with a beard?",
   "options": [
       {
-        "title": "Flower with a bee",
+        "title": "The grassy road",
         "status": "Literal distractor",
-        "imgUrl": "../assets/dummy/flowerBee.png"
+        "imgUrl": "../assets/dummy/trees.png"
       },
       {
-        "title": "Flower with a long pistil",
+        "title": "The rocky road",
         "status": "Correct answer",
-        "imgUrl": "../assets/dummy/flowerLongPistil.png"
+        "imgUrl": "../assets/dummy/rocky.png"
       },
       {
-        "title": "Flower with a short pistil",
+        "title": "The road with bearded men",
         "status": "Contrast",
-        "imgUrl": "../assets/dummy/flowerPistil.png"
+        "imgUrl": "../assets/dummy/man.png"
       }
     ]
   }

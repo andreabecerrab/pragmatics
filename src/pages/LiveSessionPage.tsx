@@ -93,7 +93,7 @@ export default function LiveSessionPage() {
                 <Pill key="01" text="Question 1" type="primary" />
                 <Pill key="01" text="00:01" type="primary" />
             </div>
-            <p>Live view (mirror of what the child sees)</p>
+            {/* <p>Live view (mirror of what the child sees)</p> */}
             <div className="live-seesion-btns">
                 <Button variant="primary" onClick={() => sendHint('small')}> Small Hint </Button>
                 <Button variant="primary" onClick={() => sendHint('medium')}> Regular Hint </Button>

@@ -336,6 +336,10 @@ h2{
     position: relative;
     min-height: 400px;
     padding-bottom: 5rem;
+    background-image: url('../assets/dummy/kids_view.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
 }
 
 .live-session-activity h2,
