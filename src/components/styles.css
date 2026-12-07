@@ -414,6 +414,12 @@
   font-weight: bold;
 }
 
+.dialog-textarea{
+  border: 1px solid var(--light-gray);
+  padding: 8px;
+  border-radius: 8px;
+}
+
 /* SEARCH */
 .search-input {
   box-sizing: border-box;

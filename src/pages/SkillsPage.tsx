@@ -101,7 +101,7 @@ export default function SkillsPage() {
     >
         Confirm
     </Button>
-      <img src={raccoonHi} className="skills-mascot" alt="" />
+      {/* <img src={raccoonHi} className="skills-mascot" alt="" /> */}
       {settingsOpen && (
         <div
           className="activity-settings-backdrop"

@@ -23,9 +23,9 @@ export default function TextInput({
 }) {
   const [internalValue, setInternalValue] = useState(defaultValue);
   const [pendingAction, setPendingAction] = useState(null);
+  const [regenerateValue, setRegenerateValue] = useState('');
   const isControlled = value !== undefined;
   const inputValue = isControlled ? value : internalValue;
-  const inputReGenerateValue = '';
 
   const handleChange = (event) => {
     const nextValue = event.target.value;
@@ -34,9 +34,10 @@ export default function TextInput({
   };
 
   const confirmAction = () => {
-    if (pendingAction === 'regenerate') onFirstAction?.();
+    if (pendingAction === 'regenerate') onFirstAction?.(regenerateValue);
     if (pendingAction === 'delete') onSecondAction?.();
     setPendingAction(null);
+    setRegenerateValue('');
   };
 
   const dialogTitle = pendingAction === 'delete'
@@ -86,23 +87,25 @@ export default function TextInput({
             aria-modal="true"
             aria-labelledby="text-input-dialog-message"
           >
-            <div>
+            <div className="pages-cols">
               <p id="text-input-dialog-message">{dialogTitle}</p>
               <p>{dialogMessage} </p>
-              {/* <textarea
-                id="text-to-generate"
-                className="text-input__field"
-                value={inputReGenerateValue}
-                onChange={handleChange}
-                placeholder="Write what would you like to generate..."
-              /> */}
+              {pendingAction === 'regenerate' && (
+                <textarea
+                  id="text-to-generate"
+                  className="text-input__field dialog-textarea"
+                  value={regenerateValue}
+                  onChange={(e) => setRegenerateValue(e.target.value)}
+                  placeholder="Write what would you like to generate..."
+                />
+              )}
             </div>
             <div className="text-input-dialog__actions">
               <Button variant="terciary" onClick={() => setPendingAction(null)}>
                 Cancel
               </Button>
               <Button variant="secondary" onClick={confirmAction}>
-                Confirm
+                Generate
               </Button>
             </div>
           </section>
