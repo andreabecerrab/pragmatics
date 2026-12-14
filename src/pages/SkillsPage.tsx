@@ -3,7 +3,6 @@ import './pages.css';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import people from '../configs/dummy_name.json';
 import skills from '../configs/skills.json';
-import raccoonHi from '../assets/img/raccoon_hi.png';
 import raccoonThinking from '../assets/img/raccoon_thinking.png';
 // @ts-ignore - Button is implemented in JavaScript and has no declaration file
 import Button from '../components/Button.jsx';
