@@ -15,14 +15,31 @@ const dummyImages = import.meta.glob<string>(
   { eager: true, import: 'default', query: '?url' },
 );
 
+type QuestionOption = {
+  title: string;
+  status: string;
+  imgUrl: string;
+};
+
+type ActivityQuestion = {
+  id: string;
+  title: string;
+  text: string;
+  options: QuestionOption[];
+};
+
 export default function SessionPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  const [questions, setQuestions] = useState(() => examples.map((example) => ({
+  const rawState = (location.state as (Record<string, unknown> & { questions?: ActivityQuestion[] }) | null) ?? {};
+  const { questions: incomingQuestions, ...activitySettings } = rawState;
+  const initialQuestions = Array.isArray(incomingQuestions) && incomingQuestions.length > 0
+    ? incomingQuestions
+    : (examples as ActivityQuestion[]);
+  const [questions, setQuestions] = useState(() => initialQuestions.map((example) => ({
     ...example,
     originalText: example.text,
   })));
-  const activitySettings = (location.state as Record<string, unknown> | null) ?? {};
   const personId = typeof activitySettings.personId === 'string'
     ? activitySettings.personId
     : undefined;
@@ -96,7 +113,7 @@ export default function SessionPage() {
                   key={`${option.title}-${optionIndex}`}
                   title={option.title}
                   status={option.status}
-                  img={dummyImages[option.imgUrl]}
+                  img={dummyImages[option.imgUrl] ?? option.imgUrl}
                 />
               ))}
             </div>

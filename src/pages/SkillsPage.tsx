@@ -30,8 +30,8 @@ export default function SkillsPage() {
   const createContent = () => setSettingsOpen(true);
   const settingsReady = Boolean(difficulty.length && questionCount.length && questionTimer.length);
 
-  const confirmSettings = () => {
-    if (!person || !settingsReady) return;
+  const confirmSettings = async () => {
+    if (!person || !settingsReady || preparingOpen) return;
 
     const activityData = {
       personId: person.id,
@@ -45,22 +45,30 @@ export default function SkillsPage() {
     };
     const activityJson = JSON.stringify(activityData);
 
-    console.log('Activity POST payload:', activityJson);
-    void fetch('/api/activities', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: activityJson,
-    }).then((response) => {
-      console.log('Activity POST response:', response.status);
-    }).catch((error: unknown) => {
-      console.info('Dummy activity endpoint is unavailable:', error);
-    });
-
     setSettingsOpen(false);
     setPreparingOpen(true);
-    window.setTimeout(() => {
-      navigate('/session', { state: activityData });
-    }, 4000);
+
+    const activitiesEndpoint = import.meta.env.VITE_N8N_WEBHOOK_URL || '/api/activities';
+
+    console.log('Activity POST payload:', activityJson);
+    try {
+      const response = await fetch(activitiesEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: activityJson,
+      });
+      console.log('Activity POST response:', response.status);
+      if (response.ok) {
+        const generatedActivity = (await response.json()) as Record<string, unknown>;
+        navigate('/session', { state: { ...activityData, ...generatedActivity } });
+        return;
+      }
+      console.info('Activity endpoint returned non-OK status, falling back to default questions:', response.status);
+    } catch (error: unknown) {
+      console.info('Activity endpoint is unavailable, falling back to default questions:', error);
+    }
+
+    navigate('/session', { state: activityData });
   };
 
   if (!person) return <Navigate to="/" replace />;
@@ -74,7 +82,7 @@ export default function SkillsPage() {
         <h1 className='page-title'>Which skill does {person.name} need to practice today?</h1>
         <p> Select one or more skill for the activity.</p>
       </div>
-    <div className='page-rows'>
+      <div className='page-rows'>
         {skills.map((skill) => (
           <SelectablePill
             key={skill.id}
@@ -91,15 +99,15 @@ export default function SkillsPage() {
             }}
           />
         ))}
-    </div>
-    <Button
-      variant="secondary"
-      onClick={createContent}
-      className="skills-btn"
-      disabled={selectedTopics.length === 0}
-    >
+      </div>
+      <Button
+        variant="secondary"
+        onClick={createContent}
+        className="skills-btn"
+        disabled={selectedTopics.length === 0}
+      >
         Confirm
-    </Button>
+      </Button>
       {/* <img src={raccoonHi} className="skills-mascot" alt="" /> */}
       {settingsOpen && (
         <div
@@ -108,7 +116,7 @@ export default function SkillsPage() {
             if (event.target === event.currentTarget) setSettingsOpen(false);
           }}
         >
-            {/* DIALOG CONFIG */}
+          {/* DIALOG CONFIG */}
           <section
             className="activity-settings-dialog"
             role="dialog"
@@ -159,7 +167,7 @@ export default function SkillsPage() {
             </div>
           </section>
           {/* DIALOG WAITING */}
-          
+
         </div>
       )}
       {preparingOpen && (
@@ -178,4 +186,5 @@ export default function SkillsPage() {
         </div>
       )}
     </main>
-)}
+  )
+}
